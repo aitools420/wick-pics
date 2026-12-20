@@ -32,7 +32,10 @@ const best=data.find(p=>p.baseToken.address.toLowerCase()===ca.toLowerCase()&&+p
 if(best){$('.chart').href=best.url;$('#pools').prepend('$WICK $'+best.priceUsd+' · DexScreener · '+new Date().toLocaleTimeString())}
 }catch{$('#pools').textContent='Pool feed unavailable. Open the pool dashboard below.'}}
 market();setInterval(()=>{if(!document.hidden)market()},60000)
-const motion=matchMedia('(prefers-reduced-motion: reduce)'),story=$('#story'),panels=all('article'),clamp=x=>Math.min(1,Math.max(0,x))
+const systemMotion=matchMedia('(prefers-reduced-motion: reduce)')
+const motion={matches:systemMotion.matches}
+document.documentElement.classList.toggle('still',motion.matches)
+const story=$('#story'),panels=all('article'),clamp=x=>Math.min(1,Math.max(0,x))
 function update(){
 const y=scrollY,h=innerHeight
 $('header').classList.toggle('dark',y>45)
@@ -42,9 +45,9 @@ $('#poster').style.transform=motion.matches?'':'translateY('+Math.min(h,y)*.24+'
 $('#rain').style.transform=motion.matches?'':'scale('+(1+p*.32)+')'
 panels.forEach((a,i)=>{
 const t=motion.matches?1:i?clamp((p-.46)*5):clamp((.49-p)*5)
-a.style.opacity=t;a.inert=t<.25;a.style.transform='translateY('+(1-t)*(i?55:-55)+'px)'})}
-addEventListener('scroll',update,{passive:true});addEventListener('resize',update);motion.onchange=update;update()
-let c=$('canvas'),ctx=c.getContext('2d')
+a.style.opacity=t;a.inert=t<.25;a.style.pointerEvents=t<.25?'none':'auto';a.style.transform='translateY('+(1-t)*(i?55:-55)+'px)'})}
+addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update()
+let c=$('#home canvas'),ctx=c.getContext('2d')
 function resize(){c.width=c.clientWidth;c.height=c.clientHeight}
 resize();addEventListener('resize',resize)
 function fall(ms){
@@ -53,16 +56,26 @@ ctx.clearRect(0,0,c.width,c.height);ctx.strokeStyle='#d4ffc840';ctx.beginPath()
 for(let i=1;i<Math.min(140,c.width/7);i++){
 const y=(i*371+ms*(.38+i%5*.08))%(c.height+60)-30,x=(i*157-y*.31+c.width)%c.width
 ctx.moveTo(x,y);ctx.lineTo(x-5,y+16)}
-ctx.stroke()}requestAnimationFrame(fall)}
-requestAnimationFrame(fall)
-let audio
-$('#sound').onclick=async()=>{
-if(!audio){
-audio=new AudioContext()
-const buffer=audio.createBuffer(1,audio.sampleRate*4,audio.sampleRate),samples=buffer.getChannelData(0)
-for(let i=0;i<samples.length;i++)samples[i]=.055*(Math.random()-.5)
-let noise=audio.createBufferSource(),filter=audio.createBiquadFilter()
-filter.frequency.value=2600;noise.buffer=buffer;noise.loop=true;noise.connect(filter).connect(audio.destination);noise.start()
-for(const f of [55,82.4,110.3]){let osc=audio.createOscillator(),gain=audio.createGain();gain.gain.value=.024;osc.frequency.value=f;osc.connect(gain).connect(audio.destination);osc.start()}
-await audio.resume()}else if(audio.state==='running')await audio.suspend();else await audio.resume()
-let on=audio.state==='running';$('#sound b').textContent=on?'Sound on':'Sound off';$('#sound').setAttribute('aria-pressed',on)}
+ctx.stroke()
+// Cross the rain with slower, rising sparks in three planes.
+ctx.save()
+ctx.globalCompositeOperation='lighter'
+for(let i=1;i<=Math.min(62,c.width/13);i++){
+ const depth=(i%3)+1, life=(ms*(.00003+depth*.000023)+i*.618)%1
+ const x=(c.width+i*131+Math.cos(life*9+i)*16+life*depth*36)%c.width
+ const y=c.height*(1-life*.92)
+ ctx.globalAlpha=Math.sin(life*Math.PI)*.72
+ ctx.fillStyle=i%6?'#caff76':'#ffb151'
+ ctx.fillRect(x,y,depth*.88,depth*1.63)
+}
+ctx.restore()
+}
+if(!motion.matches && scrollY<c.height) rainFrame=requestAnimationFrame(fall)}
+let rainFrame
+function refreshRain(){
+ cancelAnimationFrame(rainFrame)
+ ctx.clearRect(0,0,c.width,c.height)
+ if(!motion.matches && scrollY<c.height) rainFrame=requestAnimationFrame(fall)
+}
+new IntersectionObserver(refreshRain).observe(c)
+refreshRain()
