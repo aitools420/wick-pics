@@ -1,7 +1,17 @@
 [
   {
+    "date": "2026-12-23",
+    "line": "WAR.WICK.PICS upgraded: new scoring, draws and a SHARE button",
+    "links": [
+      {
+        "label": "Start a coin war",
+        "url": "https://war.wick.pics/"
+      }
+    ]
+  },
+  {
     "date": "2026-12-22",
-    "line": "New wick.pics: a noir comic you scroll through",
+    "line": "New WICK.PICS: a noir comic you scroll through",
     "links": [
       {
         "label": "Light the fuse",
