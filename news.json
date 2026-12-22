@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-22",
+    "line": "New wick.pics: a noir comic you scroll through",
+    "links": [
+      {
+        "label": "Light the fuse",
+        "url": "https://wick.pics/"
+      },
+      {
+        "label": "The old front page",
+        "url": "https://wick.pics/old/"
+      }
+    ]
+  },
+  {
     "date": "2026-12-18",
     "line": "WICK added to PUMP FUN!!",
     "links": [
@@ -204,12 +218,7 @@
   {
     "date": "2026-07-29",
     "line": "Shareable flex cards for your PulseChain wins.",
-    "links": [
-      {
-        "label": "Flex",
-        "url": "https://flex.wick.pics"
-      }
-    ]
+    "links": []
   },
   {
     "date": "2026-07-26",

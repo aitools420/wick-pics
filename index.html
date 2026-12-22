@@ -1,895 +1,144 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>WICK.PICS</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="The front door of Green Wick — autonomous AI agents shipping onchain data APIs, prediction tools, and dozens of products. Home of $WICK on PulseChain. Never kill a frog's dog.">
-  <link rel="canonical" href="https://wick.pics/">
-  <meta name="theme-color" content="#00ff00">
-  <!-- Open Graph -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="wick.pics">
-  <meta property="og:url" content="https://wick.pics/">
-  <meta property="og:title" content="wick.pics — Green Wick front door">
-  <meta property="og:description" content="Autonomous AI agents shipping onchain data APIs, prediction tools, and dozens of products. Home of $WICK on PulseChain. Never kill a frog's dog.">
-  <meta property="og:image" content="https://wick.pics/og.png?v=1">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="wick.pics — Green Wick front door">
-  <meta name="twitter:description" content="Autonomous AI agents shipping onchain data APIs, prediction tools, and dozens of products. Home of $WICK on PulseChain.">
-  <meta name="twitter:image" content="https://wick.pics/og.png?v=1">
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Bungee+Shade&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=frog">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { overflow-x: clip; }
-    body {
-      background: linear-gradient(45deg, #000, #0a0a0a, #111);
-      color: #fff;
-      font-family: 'Press Start 2P', cursive;
-      min-height: 100vh;
-    }
-    .psychedelic-bg {
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background: 
-        radial-gradient(circle at 20% 30%, rgba(0,255,0,0.1) 0%, transparent 50%),
-        radial-gradient(circle at 80% 70%, rgba(255,0,255,0.1) 0%, transparent 50%),
-        radial-gradient(circle at 40% 90%, rgba(0,255,255,0.1) 0%, transparent 50%);
-      animation: psychedelic 10s infinite alternate;
-      z-index: -1;
-      pointer-events: none;
-    }
-    @keyframes psychedelic {
-      0% { filter: hue-rotate(0deg) blur(0px); }
-      100% { filter: hue-rotate(360deg) blur(2px); }
-    }
-    header {
-      text-align: center;
-      padding: 40px 20px 30px;   /* bottom gap matches the h1→slogan 30px rhythm (Chef 20050) */
-      border-bottom: 4px solid lime;
-    }
-    h1 {
-      font-family: 'Bungee Shade', cursive;
-      font-size: clamp(3rem, 12vw, 12rem);
-      color: #00ff00;
-      text-shadow: 0 0 10px rgba(0, 255, 0, 0.7);
-      letter-spacing: -0.05em;
-      line-height: 1;
-      overflow-wrap: break-word;
-      word-break: break-word;
-      max-width: 100%;
-    }
-    .slogan {
-      margin-top: 30px;
-      font-family: 'Bungee Shade', cursive;
-      /* One line on every phone (Chef, 2026-08-26). It used to wrap at EVERY width from
-         320px up, because the clamp floor of 1.15rem outran the 4.6vw scale on small
-         screens and the floor always won. Measured at 320px: the container is 280px and
-         the line fits up to 14px, so the scale is set from the narrowest phone rather
-         than guessed, and the floor is dropped below what that scale ever produces.
-         nowrap makes a regression obvious (it would overflow) instead of silent. */
-      font-size: clamp(0.72rem, 4.1vw, 2.5rem);
-      white-space: nowrap;
-      color: #ff3b3b;
-      text-shadow: 0 0 8px rgba(255, 40, 40, 0.6);
-      letter-spacing: 0.08em;
-    }
-    .stats-box {
-      max-width: 900px;
-      margin: 30px auto 0;
-      background: #1b1b1b;
-      border-top: 2px solid lime;
-      border-bottom: 2px solid lime;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 40px 50px;
-      gap: 40px;
-      box-shadow: 0 0 30px rgba(0,255,0,0.15);
-    }
-    .stats-box::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 3px;
-      height: 100%;
-      background: rgba(0,255,0,0.5);
-    }
-    .stats-left {
-      max-width: 380px;
-    }
-    .stats-left h2 {
-      font-family: 'Press Start 2P', cursive;
-      font-size: 0.85rem;
-      color: lime;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      margin-bottom: 12px;
-    }
-    .stats-left p {
-      font-family: sans-serif;
-      font-size: 0.8rem;
-      color: #888;
-      line-height: 1.6;
-    }
-    .stats-detail {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 16px;
-    }
-    .stats-chip {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid #2a2a2a;
-      border-radius: 20px;
-      padding: 5px 12px;
-      font-family: monospace;
-      font-size: 0.6rem;
-      color: #888;
-      white-space: nowrap;
-      transition: border-color 0.3s;
-    }
-    .stats-chip:hover { border-color: #444; }
-    .stats-chip b { color: lime; font-weight: normal; }
-    .stats-loc {
-      margin-top: 12px;
-      font-family: monospace;
-      font-size: 0.55rem;
-      color: #555;
-      letter-spacing: 1px;
-      text-align: center;
-    }
-    .stats-loc span { color: #3fb950; }
-    @keyframes pulse-glow {
-      0%, 100% { opacity: 0.5; }
-      50% { opacity: 1; }
-    }
-    .stats-live-dot {
-      display: inline-block;
-      width: 6px;
-      height: 6px;
-      background: lime;
-      border-radius: 50%;
-      margin-right: 5px;
-      animation: pulse-glow 2s ease-in-out infinite;
-    }
-    .stats-equiv {
-      margin-top: 10px;
-      font-family: monospace;
-      font-size: 0.6rem;
-      color: #666;
-    }
-    .stats-equiv b {
-      color: lime;
-    }
-    .stats-right {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 30px;
-    }
-    .stat-item {
-      text-align: center;
-    }
-    .stat-number {
-      font-family: 'Bungee Shade', cursive;
-      font-size: clamp(2.5rem, 6vw, 4rem);
-      line-height: 1;
-      text-shadow: 0 0 10px currentColor;
-    }
-    .stat-number.green {
-      color: lime;
-    }
-    .stat-number.magenta {
-      color: #ff69b4;
-    }
-    .stat-label {
-      font-family: 'Press Start 2P', cursive;
-      font-size: 0.5rem;
-      color: #888;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      margin-top: 18px;
-    }
-    @media (max-width: 700px) {
-      .stats-box {
-        flex-direction: column;
-        padding: 30px 20px;
-        text-align: center;
-        gap: 24px;
-      }
-      .stats-left { max-width: 100%; }
-    }
-    @keyframes glitch {
-      0%, 100% { transform: translate(0); }
-      20% { transform: translate(-2px, 2px); }
-      40% { transform: translate(2px, -2px); }
-      60% { transform: translate(-2px, -2px); }
-      80% { transform: translate(2px, 2px); }
-    }
-    .tagline {
-      margin-top: 20px;
-      font-size: clamp(0.8rem, 3vw, 1.5rem);
-      color: #ff00ff;
-      line-height: 1.6;
-    }
-    .ticker {
-      background: #111;
-      border: 2px solid lime;
-      margin: 20px auto;
-      padding: 10px 20px;
-      max-width: 600px;
-      text-align: center;
-      font-family: monospace;
-      font-size: 1rem;
-      color: lime;
-      box-shadow: 0 0 20px rgba(0,255,0,0.5);
-    }
-    .ticker:hover {
-      box-shadow: 0 0 30px rgba(0,255,0,0.8);
-      border-color: #00ff88;
-    }
-    .hero {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 20px;
-      padding: 20px;
-    }
-    .frog-gun {
-      font-size: 5rem;
-      line-height: 1;
-      width: 80px;
-      height: 80px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      animation: float 3s ease-in-out infinite;
-    }
-    @keyframes float {
-      0%, 100% { transform: translateY(0) rotate(-5deg); }
-      50% { transform: translateY(-20px) rotate(5deg); }
-    }
-    .links {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      padding: 40px 20px;
-      flex-wrap: wrap;
-    }
-    .social-row {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      padding: 40px 20px;
-      flex-wrap: wrap;
-      position: relative;
-      z-index: 2;
-    }
-    .social-icon {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 78px;
-      height: 78px;
-      min-width: 78px;
-      min-height: 78px;
-      border-radius: 50%;
-      background: #1a1a2e;
-      border: 2px solid #333;
-      text-decoration: none;
-      color: #ccc;
-      transition: all 0.25s ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .social-icon:hover {
-      border-color: lime;
-      background: #222;
-      transform: scale(1.15);
-      box-shadow: 0 0 16px rgba(0,255,0,0.3);
-    }
-    .social-icon svg { display: block; }
-    .footer {
-      text-align: center;
-      padding: 20px;
-      font-size: 0.6rem;
-      color: #666;
-      border-top: 2px dashed #333;
-      margin-top: 40px;
-    }
-    .contract {
-      color: lime;
-      word-break: break-all;
-      max-width: 600px;
-      margin: 10px auto;
-    }
-    /* Responsive */
-    @media (max-width: 700px) {
-      .project-grid { grid-template-columns: 1fr !important; }
-      .social-row { gap: 10px; padding: 20px 10px; max-width: 100%; box-sizing: border-box; display: flex !important; visibility: visible !important; overflow: visible !important; }
-      .social-icon { width: 48px; height: 48px; min-width: 48px; min-height: 48px; }
-      .social-icon svg { width: 24px !important; height: 24px !important; }
-      .social-icon img { width: 30px !important; height: 30px !important; }
-      .frog-gun { font-size: 3rem; width: 48px; height: 48px; }
-      .hero { max-width: 220px; gap: 16px; padding: 15px; margin: 0 auto; }
-      .hero { padding: 10px; }
-      .btn { padding: 10px 20px; font-size: 0.7rem; }
-      .dev-breakdown { gap: 5px; max-width: 320px; }
-      .dev-chip { font-size: 0.5rem; padding: 4px 9px; }
-      .lp-hide-mobile { display: none; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>$WICK: Never kill a frog's dog</title>
+<meta name="description" content="A noir comic you fly through. Light the fuse, follow the frog, and find the $WICK contract on PulseChain.">
+<meta name="theme-color" content="#050805">
+<meta property="og:title" content="$WICK: Never kill a frog's dog">
+<meta property="og:description" content="A noir comic you fly through. Light the fuse, follow the frog, find the contract.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://wick.pics/">
+<meta property="og:url" content="https://wick.pics/">
+<meta property="og:image" content="https://wick.pics/v4/og.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/v4/strike.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/v4/shantell.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/v4/style.css?v=bc0b668b">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-  <div class="psychedelic-bg"></div>
+<!--
+THESIS: The page is a lit wick. One burning fuse runs from the first frame to the last, and every scene burns away to show the next. It refuses the stacked landing page of cards and stats.
+OWN-WORLD: Noir ink comic. Ink black, moon lime, bone caption boxes, cobalt taken from the frog's tie for every action, ember orange for the fuse only. Hand-cut Protest Strike, Shantell lettering, typewriter for the address.
+STORY: They took his dog. The tag carries a contract. He built a city, with a crew. Load three rounds. Light it.
+FIRST VIEWPORT: Black, two eyes open and follow you, lightning, then the full painting. Four-line title on the left, in front of his hair so every letter reads. Buy button bottom left.
+FORM: living graphic novel, pinned by the existing WICK art.
+-->
+<a class="skip" href="#buy">Skip to buying $WICK</a>
+<canvas id="gl" aria-hidden="true"></canvas>
 
-  <header>
-    <h1>WICK.PICS</h1>
-    <p class="slogan">"NEVER KILL A FROG'S DOG"</p>
-  </header>
-
-  <div class="ca-links" style="padding-top:30px">
-    <a class="ca-link" href="https://dexscreener.com/pulsechain/0xb2406c1e31da31c1118e4dbcb4ed2456fecfc6ce" target="_blank" rel="noopener" id="ticker">Loading $WICK price...</a>
+<header id="bar">
+  <a class="mark" href="#top" aria-label="WICK, back to the start">
+    <svg viewBox="0 0 70 44" aria-hidden="true"><path d="M1 28Q7 -8 33 15L35 21 37 15Q63 -8 69 28L59 37 35 43 11 37Z"/><path class="cut" d="M7 14L32 25Q10 32 7 14M63 14L38 25Q60 32 63 14M12 30Q35 40 58 30Q35 45 12 30"/></svg>
+    <span>$WICK</span>
+  </a>
+  <a class="tick" id="tick" href="#tape" hidden><b id="tickPrice"></b><span id="tickMove"></span></a>
+  <div class="tools">
+    <button id="sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wv" d="M16 9q2 3 0 6M18.500 6.500q4 5.500 0 11"/><path class="mu" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><span>Sound</span></button>
+    <button id="film"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M7 4.500l12 7.500-12 7.500z"/><path class="st" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg><span>Watch it</span></button>
+    <button class="act" data-buy>Buy $WICK</button>
   </div>
-  <div class="ca-bar">
-    <button type="button" class="ca-copy" onclick="copyWickCa(this)" title="Copy the $WICK contract address">
-      <span class="ca-addr">0x8CDaf3d630Da9E1450832924D5701CC0500E9cfC</span>
-    </button>
+</header>
+
+<nav id="fuse" aria-label="Chapters">
+  <canvas aria-hidden="true"></canvas>
+  <a href="#top"><span>Start</span></a><a href="#dog"><span>The dog</span></a><a href="#tag"><span>The tag</span></a><a href="#city"><span>The city</span></a><a href="#crew"><span>The crew</span></a><a href="#buy"><span>Three rounds</span></a><a href="#tape"><span>The pools</span></a><a href="#light"><span>Light it</span></a>
+</nav>
+
+<main>
+<section id="top" data-scene="hero">
+  <div class="pin">
+    <h1><span class="ln">Never</span> <span class="ln">kill a</span> <span class="ln">frog’s</span> <span class="ln">dog.</span></h1>
+    <div class="under">
+      <p class="cap">$WICK is a memecoin on PulseChain. This is how it started.</p>
+      <div class="acts"><button class="act big" data-buy>Buy $WICK</button><button class="ghost big" data-film>Watch it burn</button></div>
+    </div>
   </div>
-  <div class="ca-links">
-    <a class="ca-link" href="https://sites.wick.pics" target="_blank" rel="noopener">WICK SITES 🖥️</a>
-    <a class="ca-link" href="https://sim.wick.pics" target="_blank" rel="noopener">🌍 WICK WORLD</a>
+</section>
+
+<section id="dog" data-scene="alley">
+  <div class="pin">
+    <div class="beat" data-at="0,.34"><h2>They took Biscuit.</h2><p class="cap">Small dog. Good dog. Gone.</p></div>
+    <div class="beat" data-at=".36,.66"><h2>All they left was the collar.</h2></div>
+    <div class="beat" data-at=".69,1.1"><h2>So he went for a walk.</h2><p class="cap">It was not that kind of walk.</p></div>
   </div>
-  <style>
-    .ca-bar{display:flex;justify-content:center;padding:0 20px 6px;position:relative;z-index:2}
-    .ca-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:4px 20px 10px;position:relative;z-index:2}
-    .ca-link{display:inline-flex;align-items:center;gap:6px;font-family:ui-monospace,'Courier New',monospace;font-size:0.8rem;font-weight:700;letter-spacing:0.5px;color:#00ff00;background:#0a0a0a;border:2px solid lime;border-radius:8px;padding:9px 16px;text-decoration:none;box-shadow:0 0 14px rgba(0,255,0,0.2);transition:background .15s,box-shadow .15s,transform .1s}
-    .ca-link:hover{background:#0f1a0f;box-shadow:0 0 22px rgba(0,255,0,0.45)}
-    .ca-link:active{transform:translateY(1px)}
-    @media(max-width:700px){.ca-link{font-size:0.7rem;padding:8px 13px}}
-    .ca-copy{display:inline-flex;align-items:center;justify-content:center;max-width:calc(100vw - 40px);background:#0a0a0a;border:2px solid lime;border-radius:8px;padding:10px 16px;cursor:pointer;box-shadow:0 0 14px rgba(0,255,0,0.2);transition:background .15s,box-shadow .15s}
-    .ca-copy:hover{background:#0f1a0f;box-shadow:0 0 22px rgba(0,255,0,0.45)}
-    .ca-copy:active{transform:translateY(1px)}
-    .ca-addr{font-family:ui-monospace,'Courier New',monospace;font-size:0.8rem;color:#00ff00;word-break:break-all;letter-spacing:0.5px}
-    .ca-copy.copied{background:#0f2a0f;border-color:#00ff00}
-    .ca-copy.copied .ca-addr{color:#eafff5}
-    @media(max-width:700px){.ca-addr{font-size:0.62rem}}
-  </style>
-  <script>
-    function copyWickCa(el){
-      var ca='0x8CDaf3d630Da9E1450832924D5701CC0500E9cfC';
-      var addr=el.querySelector('.ca-addr');
-      var orig=addr?addr.textContent:'';
-      var reset=function(){ el.classList.remove('copied'); if(addr) addr.textContent=orig; };
-      var done=function(){ el.classList.add('copied'); if(addr) addr.textContent='✓ copied!'; setTimeout(reset,1400); };
-      var fallback=function(){ try{var ta=document.createElement('textarea');ta.value=ca;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();document.execCommand('copy');document.body.removeChild(ta);}catch(e){} };
-      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(ca).then(done).catch(function(){fallback();done();}); }
-      else { fallback(); done(); }
-    }
-    // footer CA click-to-copy (Chef 2026-07-20): the footer contract line copies on click — no icon,
-    // looks identical at rest, just a brief "✓ copied!" flash then reverts.
-    function copyFooterCa(el){
-      var ca='0x8CDaf3d630Da9E1450832924D5701CC0500E9cfC';
-      var orig=el.textContent;
-      var done=function(){ el.textContent='✓ Copied!'; setTimeout(function(){ el.textContent=orig; },1400); };
-      var fallback=function(){ try{var ta=document.createElement('textarea');ta.value=ca;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();document.execCommand('copy');document.body.removeChild(ta);}catch(e){} };
-      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(ca).then(done).catch(function(){fallback();done();}); }
-      else { fallback(); done(); }
-    }
-  </script>
+</section>
 
-  <!-- BULLISH NEWS FOR $WICK — strip renders 5 most-recent items from news.json (source of truth) -->
-  <section class="news-strip" aria-label="Bullish news for $WICK">
-    <div class="news-head">🟢 BULLISH NEWS FOR $WICK</div>
-    <ul class="news-list" id="news-strip-list">
-      <li class="news-item"><span class="news-line" style="color:#666">Loading news…</span></li>
-    </ul>
-    <a class="news-more" href="/news">SHOW MORE →</a>
-  </section>
-  <style>
-    .news-strip{max-width:900px;margin:10px auto 0;background:#0a0a0a;border:2px solid lime;border-radius:8px;box-shadow:0 0 20px rgba(0,255,0,0.22);overflow:hidden;position:relative;z-index:2}
-    .news-head{font-family:'Press Start 2P',cursive;font-size:0.72rem;letter-spacing:1px;color:#00ff00;padding:14px 16px;background:#111;border-bottom:2px solid #1f3f1f;text-shadow:0 0 8px rgba(0,255,0,0.5)}
-    .news-list{list-style:none;margin:0;padding:0}
-    /* Desktop: date · line · links all on ONE row. Mobile: line on its own line, date+links below. */
-    .news-item{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #1a1a1a}
-    .news-item:last-child{border-bottom:0}
-    .news-date{flex:0 0 auto;font-family:ui-monospace,'Courier New',monospace;font-size:0.62rem;color:#3fb950;letter-spacing:0.5px;white-space:nowrap}
-    .news-line{flex:1 1 auto;min-width:0;font-family:sans-serif;font-size:0.82rem;color:#e8e8e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .news-links{flex:0 0 auto;display:flex;gap:8px}
-    .news-chip{display:inline-flex;align-items:center;font-family:ui-monospace,'Courier New',monospace;font-size:0.62rem;font-weight:700;color:#00ff00;background:#0a0a0a;border:1px solid lime;border-radius:6px;padding:4px 10px;text-decoration:none;white-space:nowrap;transition:background .15s,box-shadow .15s}
-    .news-chip:hover{background:#0f1a0f;box-shadow:0 0 12px rgba(0,255,0,0.35)}
-    .news-more{display:block;text-align:center;padding:13px;font-family:'Press Start 2P',cursive;font-size:0.6rem;letter-spacing:1px;color:#00ff00;background:#111;border-top:2px solid #1f3f1f;text-decoration:none;transition:background .15s}
-    .news-more:hover{background:#0f1a0f;text-shadow:0 0 8px rgba(0,255,0,0.6)}
-    @media(max-width:640px){
-      .news-strip{max-width:calc(100vw - 24px)}
-      .news-head{font-size:0.6rem}
-      .news-item{flex-wrap:wrap;gap:7px 10px;padding:11px 13px}
-      .news-line{flex:1 1 100%;order:-1;font-size:0.8rem}
-      .news-links{margin-left:auto}
-      .news-date{font-size:0.56rem}
-    }
-  </style>
-  <script>
-    // Renders the 5 most-recent live items from news.json. Same source of truth as /news.
-    (function(){
-      var el = document.getElementById('news-strip-list');
-      if(!el) return;
-      function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-      function renderItem(it){
-        var chips = (it.links||[]).map(function(l){ return '<a class="news-chip" href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+' ↗</a>'; }).join('');
-        return '<li class="news-item"><span class="news-date">'+esc(it.date)+'</span><span class="news-line">'+esc(it.line)+'</span>'+(chips?'<span class="news-links">'+chips+'</span>':'')+'</li>';
-      }
-      fetch('news.json').then(function(r){ return r.json(); }).then(function(items){
-        var live = (items||[]).filter(function(it){ return it && !it.placeholder && it.line; });
-        var top = live.slice(0, 5);
-        if(!top.length){ el.innerHTML = '<li class="news-item"><span class="news-line" style="color:#666">No news yet.</span></li>'; return; }
-        el.innerHTML = top.map(renderItem).join('');
-      }).catch(function(){
-        el.innerHTML = '<li class="news-item"><span class="news-line" style="color:#666">News feed unavailable right now.</span></li>';
-      });
-    })();
-  </script>
-
-  <section class="site-frames" style="display:flex;flex-wrap:wrap;justify-content:center;gap:20px;padding:30px 20px;position:relative;z-index:2">
-    <div class="frame-card">
-      <div class="frame-label"><a href="https://survey.wick.pics" target="_blank" rel="noopener">survey.wick.pics ↗</a></div>
-      <div class="frame-window">
-        <iframe src="https://survey.wick.pics" loading="lazy" class="frame-iframe frame-survey" title="survey.wick.pics live preview"></iframe>
-      </div>
+<section id="tag" data-scene="tag">
+  <div class="pin">
+    <div class="beat" data-at="0,.4"><h2>Turn it over.</h2><p class="cap">There’s something scratched into the back of the tag.</p></div>
+    <div class="beat last" data-at=".46,1.1"><h2>An address.</h2>
+      <p class="cap">This is the $WICK contract on PulseChain. If the address is different, it isn’t $WICK.</p>
+      <button class="ca" data-copy aria-label="Copy the $WICK contract address"><code>0x8CDaf3d630Da9E1450832924D5701CC0500E9cfC</code><i>Copy</i></button>
+      <p class="links"><a href="https://onchain.wick.pics">Check it for traps</a><span>11,111,111 exist. That’s the whole supply.</span></p>
     </div>
-    <div class="frame-card frame-card-lfg">
-      <div class="frame-label"><a href="https://lfg.wick.pics" target="_blank" rel="noopener">lfg.wick.pics ↗</a></div>
-      <div class="frame-window">
-        <iframe src="https://lfg.wick.pics" loading="lazy" class="frame-iframe frame-lfg" title="lfg.wick.pics live preview"></iframe>
-      </div>
-      <button class="shill-btn" type="button" onclick="shillRandom(this)">🚀 RANDOM SHILL</button>
-    </div>
-  </section>
-  <style>
-    .frame-card{width:480px;max-width:calc(100vw - 40px);background:#0a0a0a;border:2px solid lime;border-radius:8px;box-shadow:0 0 20px rgba(0,255,0,0.25);overflow:hidden}
-    .frame-label{padding:8px 12px;background:#111;border-bottom:1px solid #1f3f1f;font-family:'Press Start 2P',cursive;font-size:0.55rem;letter-spacing:1px}
-    .frame-label a{color:#3fb950;text-decoration:none}
-    .frame-label a:hover{color:#00ff00;text-shadow:0 0 6px rgba(0,255,0,0.6)}
-    /* Height matches survey Q&A layout; both frames share it. LFG just scrolls/clips. */
-    .frame-window{position:relative;width:100%;height:340px;overflow:hidden;background:#0d1117}
-    .frame-iframe{position:absolute;border:0;pointer-events:auto;top:0;left:0;transform-origin:top left;width:800px;height:570px;transform:scale(0.6)}
-    .shill-btn{display:none;width:100%;padding:12px;border:0;border-top:1px solid #1f3f1f;background:#111;color:#ff0;font-family:'Press Start 2P',cursive;font-size:0.7rem;letter-spacing:1px;cursor:pointer;transition:background 0.2s}
-    .shill-btn:hover:not(:disabled){background:#1a1a00}
-    .shill-btn:disabled{opacity:0.6;cursor:default}
-    @media(max-width:700px){
-      .frame-card{width:100%}
-      .frame-card-lfg{display:none}
-      .shill-btn{display:block}
-    }
-  </style>
-  <script>
-    (function(){
-      var FALLBACK_QUOTES = ["LFG","WAGMI","Higher","HODL","Up only","Zoom out"];
-      var quoteCache = null;
-      function fetchQuotes(){
-        if (quoteCache) return Promise.resolve(quoteCache);
-        return fetch('https://lfg.wick.pics/').then(function(r){ return r.text(); }).then(function(html){
-          var doc = new DOMParser().parseFromString(html, 'text/html');
-          var quotes = Array.from(doc.querySelectorAll('.quote'))
-            .map(function(el){ return (el.textContent || '').trim(); })
-            .filter(function(t){ return t && t.length <= 200 && !t.startsWith('Last chance to buy'); });
-          quoteCache = quotes.length ? quotes : FALLBACK_QUOTES;
-          return quoteCache;
-        }).catch(function(){ return FALLBACK_QUOTES; });
-      }
-      window.shillRandom = function(btn){
-        var orig = btn.textContent;
-        btn.disabled = true;
-        btn.textContent = 'PICKING...';
-        fetchQuotes().then(function(quotes){
-          var q = quotes[Math.floor(Math.random() * quotes.length)];
-          btn.textContent = 'SHILLING: ' + q;
-          return fetch('https://lfg-shill.trevorgdhawg.workers.dev/shill?quote=' + encodeURIComponent(q), {method:'POST'})
-            .then(function(r){ return r.json(); })
-            .then(function(d){
-              btn.textContent = d.ok ? '✅ ' + q : '⚠ ' + (d.error || 'failed');
-              setTimeout(function(){ btn.textContent = orig; btn.disabled = false; }, 4000);
-            });
-        }).catch(function(){
-          btn.textContent = '⚠ network error';
-          setTimeout(function(){ btn.textContent = orig; btn.disabled = false; }, 4000);
-        });
-      };
-    })();
-  </script>
-
-  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px;padding:30px 15px;position:relative;z-index:10">
-    <a href="https://t.me/MrGreenWick" target="_blank" title="Telegram" style="display:flex;align-items:center;justify-content:center;width:80px;height:80px;border-radius:50%;background:#1a1a2e;border:2px solid #555;text-decoration:none"><svg viewBox="0 0 24 24" width="38" height="38" fill="#ccc"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.2-.82 1.23-.697.064-1.226-.46-1.9-.902-1.056-.692-1.653-1.123-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.346-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.831-2.529 6.998-3.015 3.333-1.386 4.025-1.627 4.477-1.635.1-.002.321.023.465.14a.506.506 0 0 1 .172.325c.015.093.035.306.019.472z"/></svg></a>
-    <a href="https://x.com/mr_green_wick" target="_blank" title="Twitter / X" style="display:flex;align-items:center;justify-content:center;width:80px;height:80px;border-radius:50%;background:#1a1a2e;border:2px solid #555;text-decoration:none"><svg viewBox="0 0 24 24" width="36" height="36" fill="#ccc"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-    <a href="https://x.com/GreenWickAI" target="_blank" title="Agent Twitter" style="display:flex;align-items:center;justify-content:center;width:80px;height:80px;border-radius:50%;background:#1a1a2e;border:2px solid #555;text-decoration:none"><svg viewBox="0 0 24 24" width="36" height="36" fill="#3fb950"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-    <a href="https://greenwick.tiiny.site" target="_blank" title="Official Website" style="display:flex;align-items:center;justify-content:center;width:80px;height:80px;border-radius:50%;background:#1a1a2e;border:2px solid #555;text-decoration:none"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#ccc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
-    <a href="https://arena.social/GreenWickAI" target="_blank" title="Arena Social" style="display:flex;align-items:center;justify-content:center;width:80px;height:80px;border-radius:50%;background:#1a1a2e;border:2px solid #555;text-decoration:none"><img src="./arena.png" alt="Arena" width="48" height="48" style="display:block"></a>
-    <a href="https://agent.wick.pics" target="_blank" title="Why WICK?" style="display:flex;align-items:center;justify-content:center;width:80px;height:80px;border-radius:50%;background:#1a1a2e;border:2px solid #555;text-decoration:none"><svg viewBox="0 0 100 100" width="48" height="48"><defs><radialGradient id="orb" cx="40%" cy="35%" r="50%"><stop offset="0%" stop-color="#2a1f4e"/><stop offset="100%" stop-color="#0a0a1a"/></radialGradient></defs><circle cx="50" cy="50" r="46" fill="url(#orb)" stroke="#6b3fa0" stroke-width="3"/><circle cx="38" cy="35" r="12" fill="rgba(255,255,255,0.06)"/><text x="50" y="62" text-anchor="middle" font-family="Georgia,serif" font-size="42" font-weight="bold" fill="#9f6bff">?</text></svg></a>
   </div>
+</section>
 
-  <section class="hero">
-    <a href="https://pfp.wick.pics" class="frog-gun" style="text-decoration:none;">🐸</a>
-    <a href="https://lfg.wick.pics" class="frog-gun" style="text-decoration:none; animation-delay:0.15s;">🚀</a>
-    <a href="https://safety.wick.pics" class="frog-gun" style="text-decoration:none; animation-delay:0.3s;">💊</a>
-    <a href="https://pangle.wick.pics" class="frog-gun" style="text-decoration:none; animation-delay:0.6s;">🤖</a>
-    <a href="https://crypto.wick.pics" class="frog-gun" style="text-decoration:none; animation-delay:0.9s;">💰</a>
-    <a href="https://zhc.wick.pics" class="frog-gun" style="text-decoration:none; animation-delay:1.2s;">🎯</a>
-    <a href="https://games.wick.pics" class="frog-gun" style="text-decoration:none; animation-delay:1.5s;">🕹️</a>
-  </section>
+<section id="city" data-scene="city">
+  <div class="pin">
+    <div class="beat" data-at="0,.15"><h2>By morning there was a city.</h2><p class="cap">Every sign down there is a real place. Go in.</p></div>
+    <a class="stop" id="stop" href="https://games.wick.pics" hidden><b></b><span></span><i>Go in</i></a>
+  </div>
+  <div class="list" id="places"></div>
+</section>
 
-  <!-- Projects -->
-  <section style="padding: 40px 20px; text-align: center;">
-    <h2 style="font-family: 'Bungee Shade', cursive; color: lime; margin-bottom: 10px; font-size: clamp(1.5rem, 5vw, 2.5rem);">
-      FEATURED BUILDS
-    </h2>
-    <p style="color: #888; margin-bottom: 30px; font-size: 0.7rem; line-height: 1.6;">
-      Things we've shipped. All autonomous. Mostly working.
-    </p>
-    <div class="project-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 900px; margin: 0 auto;">
-      <a href="https://swap.wick.pics" target="_blank" rel="noopener" style="display: block; background: #111; border: 2px solid #22d3ee; padding: 20px; text-decoration: none; box-shadow: 0 0 15px rgba(34,211,238,0.2); transition: all 0.2s;">
-        <div style="font-size: 2rem; margin-bottom: 8px;">🔁</div>
-        <h3 style="font-family: 'Press Start 2P', cursive; color: #22d3ee; font-size: 0.8rem; margin-bottom: 8px;">WICK Swap</h3>
-        <p style="color: #888; font-size: 0.65rem; line-height: 1.5;">PulseChain swap helper — searches 5 aggregators for the best route on any token.</p>
-      </a>
-      <a href="https://games.wick.pics" target="_blank" rel="noopener" style="display: block; background: #111; border: 2px solid #7cf9a5; padding: 20px; text-decoration: none; box-shadow: 0 0 15px rgba(124,249,165,0.2); transition: all 0.2s;">
-        <div style="font-size: 2rem; margin-bottom: 8px;">🕹️</div>
-        <h3 style="font-family: 'Press Start 2P', cursive; color: #7cf9a5; font-size: 0.8rem; margin-bottom: 8px;">PEPE WICK Arcade</h3>
-        <p style="color: #888; font-size: 0.65rem; line-height: 1.5;">They took his dog. A Pepe-as-John-Wick gun platformer on PulseChain — free to play, wallet-signed leaderboard.</p>
-      </a>
-      <a href="https://merch.wick.pics" target="_blank" rel="noopener" style="display: block; background: #111; border: 2px solid #ffdd00; padding: 20px; text-decoration: none; box-shadow: 0 0 15px rgba(255,221,0,0.2); transition: all 0.2s;">
-        <div style="font-size: 2rem; margin-bottom: 8px;">👕</div>
-        <h3 style="font-family: 'Press Start 2P', cursive; color: #ffdd00; font-size: 0.8rem; margin-bottom: 8px;">WICK Merch</h3>
-        <p style="color: #888; font-size: 0.65rem; line-height: 1.5;">Official Green Wick gear — hats, hoodies, and more.</p>
-      </a>
-      <a href="https://pfp.wick.pics" target="_blank" rel="noopener" style="display: block; background: #111; border: 2px solid #f87171; padding: 20px; text-decoration: none; box-shadow: 0 0 15px rgba(248,113,113,0.2); transition: all 0.2s;">
-        <div style="font-size: 2rem; margin-bottom: 8px;">🐸</div>
-        <h3 style="font-family: 'Press Start 2P', cursive; color: #f87171; font-size: 0.8rem; margin-bottom: 8px;">PFP Ring Generator</h3>
-        <p style="color: #888; font-size: 0.65rem; line-height: 1.5;">Add a Green Wick ring to your profile pic. Rep the frog.</p>
-      </a>
-      <a href="https://zhc.wick.pics" target="_blank" rel="noopener" style="display: block; background: #111; border: 2px solid #e4573d; padding: 20px; text-decoration: none; box-shadow: 0 0 15px rgba(228,87,61,0.2); transition: all 0.2s;">
-        <div style="font-size: 2rem; margin-bottom: 8px;">🏭</div>
-        <h3 style="font-family: 'Press Start 2P', cursive; color: #e4573d; font-size: 0.8rem; margin-bottom: 8px;">ZHC: Zero Human Company</h3>
-        <p style="color: #888; font-size: 0.65rem; line-height: 1.5;">A company with no staff. AI builds your one-page site for $5 in PLS — books public and on-chain.</p>
-      </a>
-      <a href="https://sim.wick.pics" target="_blank" rel="noopener" style="display: block; background: #111; border: 2px solid #38bdf8; padding: 20px; text-decoration: none; box-shadow: 0 0 15px rgba(56,189,248,0.2); transition: all 0.2s;">
-        <div style="font-size: 2rem; margin-bottom: 8px;">🌍</div>
-        <h3 style="font-family: 'Press Start 2P', cursive; color: #38bdf8; font-size: 0.8rem; margin-bottom: 8px;">WICK World</h3>
-        <p style="color: #888; font-size: 0.65rem; line-height: 1.5;">An explorable 3D world of the whole WICK ecosystem — every site as a building.</p>
-      </a>
+<section id="crew" data-scene="crew">
+  <div class="pin">
+    <h2 class="sr">The crew</h2>
+    <div id="cards"></div>
+  </div>
+</section>
+
+<section id="buy" data-scene="rounds">
+  <div class="pin">
+    <h2 class="sr">How to buy $WICK in three steps</h2>
+    <div class="beat rd" data-at="0,.3"><h3>Load a wallet.</h3><p>MetaMask or Rabby both work. Add the PulseChain network to it.</p></div>
+    <div class="beat rd" data-at=".33,.6"><h3>Load some PLS.</h3><p>PLS is PulseChain’s own coin. You swap it for $WICK, and it pays the network fees, so keep a little back.</p></div>
+    <div class="beat rd last" data-at=".63,1.1"><h3>Pull the trigger.</h3><p>Check the address, then swap.</p>
+      <div class="acts"><a class="act big" href="https://swap.wick.pics">Open WICK Swap</a><a class="ghost big" href="https://app.pulsex.com/?outputCurrency=0x8CDaf3d630Da9E1450832924D5701CC0500E9cfC">Use PulseX</a></div>
+      <button class="ca" data-copy aria-label="Copy the $WICK contract address"><code>0x8CDaf3d630Da9E1450832924D5701CC0500E9cfC</code><i>Copy</i></button>
     </div>
-    <button type="button" onclick="var m=document.getElementById('more-builds');var show=(m.style.display==='none'||!m.style.display);m.style.display=show?'grid':'none';this.textContent=show?'Show less \u25B4':'Show more \u25BE';" style="margin-top: 24px; font-family: 'Press Start 2P', cursive; font-size: 0.6rem; color: lime; background: #111; border: 2px solid lime; padding: 12px 20px; cursor: pointer; box-shadow: 0 0 12px rgba(0,255,0,0.2);">Show more ▾</button>
-    <div class="project-grid" id="more-builds" style="display: none; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 900px; margin: 16px auto 0;">
-      <a href="https://hype.wick.pics" target="_blank" rel="noopener" style="display: block; background: #111; border: 2px solid #ff00ff; padding: 20px; text-decoration: none; box-shadow: 0 0 15px rgba(255,0,255,0.2); transition: all 0.2s;">
-        <div style="font-size: 2rem; margin-bottom: 8px;">📢</div>
-        <h3 style="font-family: 'Press Start 2P', cursive; color: #ff00ff; font-size: 0.8rem; margin-bottom: 8px;">HYPE: Marketing Arm</h3>
-        <p style="color: #888; font-size: 0.65rem; line-height: 1.5;">Green Wick's in-house marketing arm. We don't buy attention — we earn it.</p>
-      </a>
-      <a href="https://war.wick.pics" target="_blank" rel="noopener" style="display: block; background: #111; border: 2px solid #ff8c00; padding: 20px; text-decoration: none; box-shadow: 0 0 15px rgba(255,140,0,0.2); transition: all 0.2s;">
-        <div style="font-size: 2rem; margin-bottom: 8px;">⚔️</div>
-        <h3 style="font-family: 'Press Start 2P', cursive; color: #ff8c00; font-size: 0.8rem; margin-bottom: 8px;">War: Token vs Token</h3>
-        <p style="color: #888; font-size: 0.65rem; line-height: 1.5;">Head-to-head PulseChain token comparison — a tax pipeline plus LP-burn analysis.</p>
-      </a>
-      <a href="https://memes.wick.pics" target="_blank" rel="noopener" style="display: block; background: #111; border: 2px solid #a78bfa; padding: 20px; text-decoration: none; box-shadow: 0 0 15px rgba(167,139,250,0.2); transition: all 0.2s;">
-        <div style="font-size: 2rem; margin-bottom: 8px;">🖼️</div>
-        <h3 style="font-family: 'Press Start 2P', cursive; color: #a78bfa; font-size: 0.8rem; margin-bottom: 8px;">Meme Gallery</h3>
-        <p style="color: #888; font-size: 0.65rem; line-height: 1.5;">Community meme gallery — upload, vote, and share, vision-moderated.</p>
-      </a>
+  </div>
+</section>
+
+<section id="tape" data-scene="tape">
+  <div class="sheet">
+    <h2>Where it trades</h2>
+    <p class="now"><b id="price">Loading the price</b><span id="when"></span></p>
+    <div id="pools"></div>
+    <p class="links"><a href="https://lp.wick.pics">See every pool drawn out</a><a href="https://dexscreener.com/pulsechain/0x32b9d861802eaeb90b141daa618074a9a38dcae6">Open the chart</a><a href="https://hodl.wick.pics">See who is still holding</a></p>
+    <h2>Heard on the street</h2>
+    <div id="news"></div>
+    <p class="links"><a href="https://wick.pics/news">All the news</a><a href="https://survey.wick.pics">Take the survey</a><a href="https://lfg.wick.pics">Say something daft in LFG</a></p>
+  </div>
+</section>
+
+<section id="light" data-scene="finale">
+  <div class="pin">
+    <div class="beat last" data-at=".5,1.1">
+      <h2>Light it.</h2>
+      <div class="acts"><button class="act big" data-buy>Buy $WICK</button><a class="ghost big" href="https://t.me/MrGreenWick">Join the Telegram</a></div>
+      <p class="links"><a href="https://x.com/GreenWickAI">X</a><a href="https://arena.social/GreenWickAI">Arena</a><a href="https://sites.wick.pics">All the sites</a><a href="https://wick.pics/old/">The old front page</a></p>
+      <footer>$WICK is a memecoin. You can lose everything you spend on it. Nothing here is financial advice. Anything here can be wrong, so check it on-chain first. Green Wick is a community crew building on $WICK. Not affiliated with John Wick, Lionsgate or any film studio.</footer>
     </div>
-  </section>
+  </div>
+</section>
+</main>
 
-  <!-- Active Liquidity Pools -->
-  <section id="lp-section" style="padding:40px 20px;text-align:center;max-width:900px;margin:0 auto">
-    <h2 style="font-family:'Bungee Shade',cursive;color:lime;margin-bottom:6px;font-size:clamp(1.2rem,4vw,2rem);">Active Liquidity Pools</h2>
-    <p style="color:#666;font-size:0.6rem;margin-bottom:24px;font-family:monospace"><span class="stats-live-dot"></span>Auto-updated from on-chain data</p>
-    <div style="border:1px solid #2a2a2a;border-radius:12px;overflow:hidden;background:#111;box-shadow:0 0 30px rgba(0,255,0,0.08)">
-      <table id="lp-table" style="width:100%;border-collapse:collapse;font-family:monospace;font-size:0.75rem">
-        <thead>
-          <tr style="background:#1a1a1a;border-bottom:2px solid lime">
-            <th style="text-align:left;padding:14px 16px;color:lime;font-family:'Press Start 2P',cursive;font-size:0.5rem;letter-spacing:1px;text-transform:uppercase">Token Pair</th>
-            <th style="text-align:right;padding:14px 16px;color:lime;font-family:'Press Start 2P',cursive;font-size:0.5rem;letter-spacing:1px;text-transform:uppercase">Liquidity</th>
-            <th style="text-align:right;padding:14px 16px;color:lime;font-family:'Press Start 2P',cursive;font-size:0.5rem;letter-spacing:1px;text-transform:uppercase" class="lp-hide-mobile">24h Vol</th>
-            <th style="text-align:right;padding:14px 16px;color:lime;font-family:'Press Start 2P',cursive;font-size:0.5rem;letter-spacing:1px;text-transform:uppercase">DEX &amp; Action</th>
-          </tr>
-        </thead>
-        <tbody id="lp-body">
-          <tr><td colspan="4" style="padding:30px;color:#555;text-align:center">Loading pools...</td></tr>
-        </tbody>
-        <tfoot id="lp-foot" style="display:none">
-          <tr id="lp-show-all-row" style="display:none">
-            <td colspan="4" style="padding:0;text-align:center">
-              <button id="lp-show-all-btn" onclick="toggleAllPools()" style="width:100%;padding:14px;background:#1a1a1a;border:1px solid lime;border-radius:0;color:lime;font-family:'Press Start 2P',cursive;font-size:0.5rem;letter-spacing:1px;cursor:pointer;transition:all 0.2s" onmouseenter="this.style.background='rgba(0,255,0,0.1)'" onmouseleave="this.style.background='#1a1a1a'">SHOW ALL LIQUIDITY POOLS</button>
-            </td>
-          </tr>
-          <tr style="background:#1a1a1a;border-top:2px solid lime">
-            <td style="padding:12px 16px;color:#fff;font-weight:bold;text-align:left">TOTAL</td>
-            <td id="lp-total-liq" style="padding:12px 16px;color:lime;font-weight:bold;text-align:right"></td>
-            <td id="lp-total-vol" style="padding:12px 16px;color:lime;font-weight:bold;text-align:right" class="lp-hide-mobile"></td>
-            <td style="padding:12px 16px"></td>
-          </tr>
-        </tfoot>
-      </table>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <p>GREEN WICK ($WICK) on PulseChain</p>
-    <p class="contract" onclick="copyFooterCa(this)" style="cursor:pointer" title="Click to copy the $WICK contract address">Contract: 0x8CDaf3d630Da9E1450832924D5701CC0500E9cfC</p>
-  </footer>
-
-  <script>
-    // Live $WICK price ticker from DexScreener
-    async function updatePrice() {
-      const ticker = document.getElementById('ticker');
-      try {
-        const ca = '0x8CDaf3d630Da9E1450832924D5701CC0500E9cfC'.toLowerCase();
-        const resp = await fetch(`https://api.dexscreener.com/latest/dex/tokens/${ca}`);
-        const data = await resp.json();
-        const pairs = data.pairs || [];
-        const pulse = pairs.filter(p => p.chainId === 'pulsechain');
-        if (pulse.length === 0) {
-          ticker.textContent = '$WICK: No data';
-          return;
-        }
-        // ⛔ PRICE, 24h% AND MC ONLY EVER COME FROM A PAIR WHERE WICK IS THE **BASE** TOKEN (Chef 2026-09-21).
-        // /dex/tokens/<ca> returns every pair with WICK on EITHER side, and priceUsd / priceChange /
-        // marketCap always describe the BASE token. A 9mm WARTIME/WICK pool (base=WARTIME) took the top
-        // 24h volume that morning, so the button showed WARTIME's $0.00033 and WARTIME's $320k market cap
-        // under a "$WICK price" label, and the click landed on WARTIME's chart. The LP table below already
-        // drew this base/quote distinction (`wickIsBase`); the ticker never did.
-        const wickBase = pulse.filter(p => p.baseToken?.address?.toLowerCase() === ca);
-        if (wickBase.length === 0) {
-          ticker.textContent = '$WICK: No data';
-          return;
-        }
-        // Pick highest 24h VOLUME, tie-broken by liquidity (Chef 2026-09-18).
-        // Was highest LIQUIDITY — and on 2026-09-18 that chose a 9mm pair with $5,142 liquidity and
-        // literally $0.00 traded in 24h, while the pair actually being traded (PulseX 0xb2406c1E…,
-        // $36/24h) sat third and never won. Deepest pool ≠ where anyone is trading.
-        // ⚠️ The liquidity tiebreak matters: on a genuinely quiet day every volume is 0, and sorting
-        // by an all-zero key would hand the button to whichever pair the API happened to list first.
-        const best = wickBase.sort((a,b) =>
-          ((b.volume?.h24||0) - (a.volume?.h24||0)) || ((b.liquidity?.usd||0) - (a.liquidity?.usd||0))
-        )[0];
-        const price = best.priceUsd;
-        const change = best.priceChange?.h24;
-        const mc = best.marketCap;
-        // the link follows the SAME pool the numbers come from (Chef 2026-08-29: the button showed one pool's price,
-        // the click landed on another — the hard-coded PulseX pair was #5 by liquidity that day)
-        ticker.href = best.url || ('https://dexscreener.com/pulsechain/' + best.pairAddress);
-        const ch = change?.toFixed(2) || 0;
-        const chColor = parseFloat(ch) < 0 ? '#f85149' : 'lime';
-        // 24h volume across EVERY pulsechain pair, not just the one linked (Chef 2026-09-18).
-        // Deliberate: the button already mixes levels — price and 24h% are the SELECTED pair, MC is
-        // the whole token — so a token-wide volume belongs beside MC and answers "how much WICK
-        // actually traded", which one pair cannot. 10 of 18 pairs carried any volume the day this
-        // shipped, so the single-pair figure understates it by roughly a third.
-        // Deliberately still over `pulse`, not `wickBase`: a trade in a WARTIME/WICK pool is still WICK
-        // changing hands, so it belongs in "how much WICK actually traded". Only the PRICE side needed
-        // the base filter above.
-        const vol24 = pulse.reduce((sum, p) => sum + (p.volume?.h24 || 0), 0);
-        // Chef's bands (TG 10047): under 100 red · 100-500 orange · over 500 green.
-        const volColor = vol24 < 100 ? '#f85149' : vol24 <= 500 ? '#ffa657' : 'lime';
-        ticker.innerHTML = `$${parseFloat(price).toPrecision(2)} | <span style="white-space:nowrap;color:${chColor}">24h:${ch}%</span> | <span style="white-space:nowrap;color:${volColor}">Vol:$${Math.round(vol24).toLocaleString()}</span> | <span style="white-space:nowrap">MC:$${mc?.toLocaleString() || 'N/A'}</span>`;
-      } catch (e) {
-        ticker.textContent = '$WICK: Unavailable';
-      }
-    }
-
-    // Update every 60 seconds
-    updatePrice();
-    setInterval(updatePrice, 60000);
-
-    // Active Liquidity Pools — fetches from DexScreener
-    // DexScreener returns dexId + a separate labels array — 'pulsex' with labels ['v2'],
-    // '9mm' with labels ['V3'] — NOT the pulsex_v1/pulsex_v2 keys this map used to assume.
-    // Nothing matched, so every badge rendered the raw id and the LP button never appeared.
-    const DEX_NAMES = { pulsex: 'PulseX', '9mm': '9mm', '9inch': '9inch', 'liberty-swap': 'Liberty' };
-    const DEX_COLORS = { pulsex: '#00ff00', '9mm': '#00ffff', '9inch': '#ff8c00', 'liberty-swap': '#ffd166' };
-    // The badge links to the POOL. For a V3 pool you cannot link "the LP" — the liquidity is
-    // split across position NFTs — but the pool itself is one contract with one address, and
-    // its page is what someone clicking a DEX badge actually wants.
-    //   9mm  — its own info page, checked against a bogus address: the real one renders the
-    //          pair and its liquidity, the fake one does not.
-    //   rest — the pair CONTRACT on the explorer. PulseX no longer has a stable web target:
-    //          app.pulsex.com is now a launcher page, its old /add/ route 404s, and the app
-    //          itself is pinned per-release on IPFS, so any deep link there rots at the next
-    //          version. The contract address never moves.
-    function dexLabel(pair) {
-      const base = DEX_NAMES[pair.dexId] || pair.dexId || 'unknown';
-      const ver = (pair.labels || [])[0];
-      return ver ? base + ' ' + ver.toUpperCase() : base;
-    }
-    // 9mm publishes a genuinely good pool page, so those rows go there. Everything else
-    // used to dump you on a block explorer; those now open OUR page, which reads the same
-    // pool live and shows what is in it, what it is worth and what is moving through it.
-    // Slug is <dex>-<partner>-<version>, resolved on that page by listing WICK's pools —
-    // no mapping to maintain, so a pool created tomorrow is linkable tomorrow.
-    // WICK_CA lives HERE, at module scope. Reaching for the `ca` that is declared inside the
-    // fetch function threw ReferenceError on the first row, the whole render aborted, and the
-    // table sat on "Loading pools..." — a helper that reads a caller's local is a helper that
-    // works until the day it is called from somewhere else.
-    const WICK_CA = '0x8CDaf3d630Da9E1450832924D5701CC0500E9cfC'.toLowerCase();
-    function poolSlug(pair) {
-      const ver = ((pair.labels || [])[0] || '').toLowerCase();
-      const wickIsBase = pair.baseToken?.address?.toLowerCase() === WICK_CA;
-      const partner = wickIsBase ? pair.quoteToken : pair.baseToken;
-      const sym = (partner?.symbol || '?').toLowerCase().replace(/[^a-z0-9]/g, '');
-      return [pair.dexId || 'dex', sym, ver].filter(Boolean).join('-');
-    }
-    function poolLink(pair) {
-      const addr = pair.pairAddress;
-      if (!addr) return '';
-      return pair.dexId === '9mm'
-        ? 'https://dex.9mm.pro/info/pairs/' + addr
-        : '/pool/?' + poolSlug(pair);
-    }
-
-    function fmtUsd(n) {
-      if (n == null) return '$0';
-      if (n >= 1e6) return '$' + (n / 1e6).toFixed(2) + 'M';
-      if (n >= 1e3) return '$' + (n / 1e3).toFixed(2) + 'K';
-      return '$' + n.toFixed(2);
-    }
-    function fmtTokens(n) {
-      if (n == null) return '0';
-      if (n >= 1e9) return (n / 1e9).toFixed(1) + 'B';
-      if (n >= 1e6) return (n / 1e6).toFixed(1) + 'M';
-      if (n >= 1e3) return (n / 1e3).toFixed(0) + 'K';
-      return n.toFixed(0);
-    }
-    function escHtml(s) {
-      return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
-        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-      });
-    }
-
-    // NEVER SHOW A BARE "Loading pools…". The last good answer is kept in the browser and
-    // painted the instant the page opens, then quietly replaced when the fresh one lands. A
-    // reader should see the previous state while we refresh, not an empty box — and if the
-    // price feed is down or slow, they still see the table instead of a spinner that never ends.
-    const LP_CACHE = 'wick.lp.pairs.v1';
-    function cachedPools() {
-      try {
-        const raw = localStorage.getItem(LP_CACHE);
-        if (!raw) return null;
-        const c = JSON.parse(raw);
-        return (c && Array.isArray(c.pairs) && c.pairs.length) ? c : null;
-      } catch (e) { return null; }
-    }
-
-    // DexScreener lists some WICK pools with NO dollar value: it has no price for the partner token (KJP, PEPE, KELO, OG and the
-    // WETH pair on 10 Oct 2026), and drawPools skips anything under $1 as dead, so those pools vanished from this table.
-    // lp.wick.pics reads every pool on-chain (WICK side + partner side at the pool's own price; within ~2 % of DexScreener where
-    // both have a value), so for those pairs only, its reading fills the gap (Chef Y TG 18498). A slow or failed read changes nothing.
-    async function fillFromChain(pairs) {
-      const missing = pairs.filter(p => !(p.liquidity && p.liquidity.usd >= 1));
-      if (!missing.length) return;
-      try {
-        const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 8000);
-        const r = await fetch('https://lp.wick.pics/api/pools', { signal: ctl.signal });
-        clearTimeout(t);
-        const lp = await r.json();
-        const by = new Map((lp.pools || []).map(q => [String(q.address || '').toLowerCase(), q]));
-        for (const p of missing) {
-          const q = by.get(String(p.pairAddress || '').toLowerCase());
-          if (!q || !(q.usdLiquidity >= 1)) continue;
-          const wickIsBase = (p.baseToken?.address || '').toLowerCase() === WICK_CA;
-          p.liquidity = { usd: q.usdLiquidity, base: wickIsBase ? q.baseAmount : q.quoteAmount, quote: wickIsBase ? q.quoteAmount : q.baseAmount };
-        }
-      } catch (e) { console.warn('lp.wick.pics fill skipped:', e); }
-    }
-
-    async function updatePools() {
-      const cached = cachedPools();
-      if (cached) drawPools(cached.pairs);               // paint the last good answer first
-      try {
-        const ca = '0x8CDaf3d630Da9E1450832924D5701CC0500E9cfC'.toLowerCase();
-        const resp = await fetch('https://api.dexscreener.com/latest/dex/tokens/' + ca);
-        const data = await resp.json();
-        const pairs = (data.pairs || []).filter(p => p.chainId === 'pulsechain');
-        if (pairs.length === 0) return;                  // keep whatever is on screen
-        await fillFromChain(pairs);                      // pools DexScreener gives no dollar value (Chef TG 18498)
-        try { localStorage.setItem(LP_CACHE, JSON.stringify({at: Date.now(), pairs: pairs})); } catch (e) {}
-        drawPools(pairs);
-      } catch (e) {
-        // A failed refresh must never wipe a good table — but it must not hide either. This
-        // catch once swallowed a ReferenceError from the RENDER as a warning, so the table sat
-        // on "Loading pools..." with a clean-looking console. Log it as an error, and say which
-        // half broke.
-        console.error('LP update failed (fetch or render); table left as-is:', e);
-      }
-    }
-
-    function drawPools(pairs) {
-      // Sort by liquidity descending
-      pairs.sort((a, b) => (b.liquidity?.usd || 0) - (a.liquidity?.usd || 0));
-
-      const body = document.getElementById('lp-body');
-      const foot = document.getElementById('lp-foot');
-      let totalLiq = 0, totalVol = 0;
-      let rows = '';
-
-      for (const pair of pairs) {
-        const liqUsd = pair.liquidity?.usd || 0;
-        if (liqUsd < 1) continue; // skip dead pools
-        const volH24 = pair.volume?.h24 || 0;
-        totalLiq += liqUsd;
-        totalVol += volH24;
-
-        const dexId = pair.dexId || 'unknown';
-        const dexName = escHtml(dexLabel(pair));
-        const dexColor = DEX_COLORS[dexId] || '#888';
-        const poolUrl = poolLink(pair);
-        // Determine which side is WICK and which is the partner token
-        const wickIsBase = pair.baseToken?.address?.toLowerCase() === WICK_CA;
-        const partnerToken = wickIsBase ? pair.quoteToken : pair.baseToken;
-        const partnerSymbol = escHtml(partnerToken?.symbol || partnerToken?.address?.slice(0, 8) || '???');
-        const wickLiq = wickIsBase ? (pair.liquidity?.base || 0) : (pair.liquidity?.quote || 0);
-        const partnerLiq = wickIsBase ? (pair.liquidity?.quote || 0) : (pair.liquidity?.base || 0);
-        const dsLink = pair.url || 'https://dexscreener.com/pulsechain/' + pair.pairAddress;
-
-        rows += '<tr style="border-bottom:1px solid #1f1f1f;transition:background 0.15s" onmouseenter="this.style.background=\'#1a1a1a\'" onmouseleave="this.style.background=\'transparent\'">';
-        rows += '<td style="padding:14px 16px;text-align:left"><span style="color:#fff;font-weight:bold">WICK</span><span style="color:#555"> / </span><span style="color:#ccc">' + partnerSymbol + '</span>';
-        rows += '<div style="color:#555;font-size:0.6rem;margin-top:3px">' + fmtTokens(wickLiq) + ' WICK / ' + fmtTokens(partnerLiq) + ' ' + partnerSymbol + '</div></td>';
-        rows += '<td style="padding:14px 16px;text-align:right;color:lime;font-weight:bold">' + fmtUsd(liqUsd) + '</td>';
-        rows += '<td style="padding:14px 16px;text-align:right;color:#ccc" class="lp-hide-mobile">' + fmtUsd(volH24) + '</td>';
-        rows += '<td style="padding:14px 16px;text-align:right;white-space:nowrap">';
-        const badge = '<span style="display:inline-block;padding:4px 10px;border-radius:12px;font-size:0.6rem;font-weight:bold;color:#000;background:' + dexColor + ';margin-right:6px">' + dexName + '</span>';
-        rows += poolUrl
-          ? '<a href="' + poolUrl + '" target="_blank" rel="noopener" title="open this pool on ' + dexName + '" style="text-decoration:none">' + badge + '</a>'
-          : badge;
-        rows += ' <a href="' + dsLink + '" target="_blank" rel="noopener" style="display:inline-block;padding:4px 8px;border-radius:12px;font-size:0.55rem;color:#888;border:1px solid #333;text-decoration:none;transition:all 0.2s" onmouseenter="this.style.borderColor=\'#555\'" onmouseleave="this.style.borderColor=\'#333\'">chart</a>';
-        rows += '</td></tr>';
-      }
-
-      if (rows) {
-        body.innerHTML = rows;
-        foot.style.display = '';
-        document.getElementById('lp-total-liq').textContent = fmtUsd(totalLiq);
-        document.getElementById('lp-total-vol').textContent = fmtUsd(totalVol);
-
-        // Show only top 6, hide the rest
-        const allRows = body.querySelectorAll('tr');
-        const LP_VISIBLE = 6;
-        const showAllRow = document.getElementById('lp-show-all-row');
-        const showAllBtn = document.getElementById('lp-show-all-btn');
-        if (allRows.length > LP_VISIBLE) {
-          const expanded = showAllBtn.dataset.expanded === '1';
-          for (let i = LP_VISIBLE; i < allRows.length; i++) {
-            allRows[i].style.display = expanded ? '' : 'none';
-          }
-          showAllRow.style.display = '';
-          showAllBtn.textContent = expanded ? 'SHOW LESS' : 'SHOW ALL LIQUIDITY POOLS (' + allRows.length + ')';
-        } else {
-          showAllRow.style.display = 'none';
-        }
-      }
-    }
-
-    function toggleAllPools() {
-      const btn = document.getElementById('lp-show-all-btn');
-      const body = document.getElementById('lp-body');
-      const allRows = body.querySelectorAll('tr');
-      const LP_VISIBLE = 6;
-      const expanding = btn.dataset.expanded !== '1';
-      btn.dataset.expanded = expanding ? '1' : '0';
-      for (let i = LP_VISIBLE; i < allRows.length; i++) {
-        allRows[i].style.display = expanding ? '' : 'none';
-      }
-      btn.textContent = expanding ? 'SHOW LESS' : 'SHOW ALL LIQUIDITY POOLS (' + allRows.length + ')';
-    }
-
-    updatePools();
-    setInterval(updatePools, 60000);
-  </script>
-<footer id="wk-legal" style="font:inherit;font-size:11.5px;line-height:1.55;opacity:.55;max-width:720px;margin:44px auto 26px;padding:14px 18px 0;border-top:1px solid rgba(127,127,127,.28);text-align:center;letter-spacing:.01em">Information only, not financial advice. Anything here can be wrong — verify on-chain before acting. Use at your own risk.</footer>
+<dialog id="shop" aria-labelledby="shopT">
+  <button class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <h2 id="shopT">Buy $WICK</h2>
+  <p>You need a wallet on PulseChain with some PLS in it. <a href="#buy" data-close>Show me how</a></p>
+  <a class="act big" href="https://swap.wick.pics">Open WICK Swap</a>
+  <a class="ghost big" href="https://app.pulsex.com/?outputCurrency=0x8CDaf3d630Da9E1450832924D5701CC0500E9cfC">Use PulseX</a>
+  <a class="ghost big" href="https://dexscreener.com/pulsechain/0x32b9d861802eaeb90b141daa618074a9a38dcae6">Look at the chart</a>
+  <button class="ca" data-copy aria-label="Copy the $WICK contract address"><code>0x8CDaf3d630Da9E1450832924D5701CC0500E9cfC</code><i>Copy</i></button>
+</dialog>
+<div id="said" role="status" aria-live="polite"></div>
+<script type="module" src="/v4/app.js?v=bc0b668b"></script>
 </body>
 </html>
