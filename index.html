@@ -16,7 +16,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/v4/strike.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/v4/shantell.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/v4/style.css?v=b1c2d688">
+<link rel="stylesheet" href="/v4/style.css?v=0f087ca8">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -109,8 +109,16 @@ FORM: living graphic novel, pinned by the existing WICK art.
   <div class="sheet">
     <h2>Where it trades</h2>
     <p class="now"><b id="price">Loading the price</b><span id="when"></span></p>
+    <p id="sum"></p>
     <div id="pools"></div>
-    <p class="links"><a href="https://lp.wick.pics">See every pool drawn out</a><a href="https://dexscreener.com/pulsechain/0x32b9d861802eaeb90b141daa618074a9a38dcae6">Open the chart</a><a href="https://hodl.wick.pics">See who is still holding</a></p>
+    <p class="links"><a href="https://lp.wick.pics">See every pool in 3D</a><a href="https://dexscreener.com/pulsechain/0x32b9d861802eaeb90b141daa618074a9a38dcae6">Open the chart</a><a href="https://hodl.wick.pics">See who is still holding</a></p>
+    <div id="cost" hidden>
+      <h2>What it costs</h2>
+      <p>What a trade loses to pool fees and to pushing the price itself. Bigger trades push harder.</p>
+      <div id="cols"></div>
+      <p class="more">Worked out from the main pools, each trade split between them the best way. Network fees are extra.</p>
+      <p class="links"><a href="https://lp.wick.pics">Try your own amount</a><a href="https://swap.wick.pics">Find a swap route</a></p>
+    </div>
     <h2 id="news">Heard on the street</h2>
     <div id="lines"></div>
     <p class="links"><a href="https://wick.pics/news">All the news</a><a href="https://survey.wick.pics">Take the survey</a><a href="https://lfg.wick.pics">Say something daft in LFG</a></p>
@@ -139,6 +147,6 @@ FORM: living graphic novel, pinned by the existing WICK art.
   <button class="ca" data-copy aria-label="Copy the $WICK contract address"><code>0x8CDaf3d630Da9E1450832924D5701CC0500E9cfC</code><i>Copy</i></button>
 </dialog>
 <div id="said" role="status" aria-live="polite"></div>
-<script type="module" src="/v4/app.js?v=b1c2d688"></script>
+<script type="module" src="/v4/app.js?v=0f087ca8"></script>
 </body>
 </html>
