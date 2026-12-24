@@ -16,7 +16,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/v4/strike.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/v4/shantell.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/v4/style.css?v=6a3bbcd7">
+<link rel="stylesheet" href="/v4/style.css?v=29ed8a1e">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -35,7 +35,7 @@ FORM: living graphic novel, pinned by the existing WICK art.
     <svg viewBox="0 0 70 44" aria-hidden="true"><path d="M1 28Q7 -8 33 15L35 21 37 15Q63 -8 69 28L59 37 35 43 11 37Z"/><path class="cut" d="M7 14L32 25Q10 32 7 14M63 14L38 25Q60 32 63 14M12 30Q35 40 58 30Q35 45 12 30"/></svg>
     <span>$WICK</span>
   </a>
-  <a class="tick" id="tick" href="#tape" hidden><b id="tickPrice"></b><span id="tickMove"></span></a>
+  <a class="tick" id="tick" href="#where" hidden><b id="tickPrice"></b><span id="tickMove"></span></a>
   <div class="tools">
     <button id="sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wv" d="M16 9q2 3 0 6M18.500 6.500q4 5.500 0 11"/><path class="mu" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><span>Sound</span></button>
     <button id="film"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M7 4.500l12 7.500-12 7.500z"/><path class="st" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg><span>Watch it</span></button>
@@ -45,7 +45,7 @@ FORM: living graphic novel, pinned by the existing WICK art.
 
 <nav id="fuse" aria-label="Chapters">
   <canvas aria-hidden="true"></canvas>
-  <a href="#top"><span>Start</span></a><a href="#dog"><span>The dog</span></a><a href="#tag"><span>The tag</span></a><a href="#city"><span>The city</span></a><a href="#crew"><span>The crew</span></a><a href="#buy"><span>Three rounds</span></a><a href="#tape"><span>The pools</span></a><a href="#news"><span>The news</span></a><a href="#light"><span>Light it</span></a>
+  <a href="#top"><span>Start</span></a><a href="#dog"><span>The dog</span></a><a href="#tag"><span>The tag</span></a><a href="#city"><span>The city</span></a><a href="#crew"><span>The crew</span></a><a href="#buy"><span>Three rounds</span></a><a href="#tape"><span>The news</span></a><a href="#where"><span>The pools</span></a><a href="#light"><span>Light it</span></a>
 </nav>
 
 <main>
@@ -107,14 +107,12 @@ FORM: living graphic novel, pinned by the existing WICK art.
 
 <section id="tape" data-scene="tape">
   <div class="sheet">
-    <h2>Where it trades</h2>
-    <p class="now"><b id="price">Loading the price</b><span id="when"></span></p>
-    <p id="sum"></p>
-    <div id="pools"></div>
-    <p class="links"><a href="https://lp.wick.pics">See every pool in 3D</a><a href="https://dexscreener.com/pulsechain/0x32b9d861802eaeb90b141daa618074a9a38dcae6">Open the chart</a><a href="https://hodl.wick.pics">See who is still holding</a></p>
     <h2 id="news">Heard on the street</h2>
     <div id="lines"></div>
     <p class="links"><a href="https://wick.pics/news">All the news</a><a href="https://survey.wick.pics">Take the survey</a><a href="https://lfg.wick.pics">Say something daft in LFG</a></p>
+    <h2 id="where">Where it trades</h2>
+    <p id="sum">Every $WICK pool on PulseChain, drawn on one page.</p>
+    <p class="links"><a href="https://lp.wick.pics">See every pool on lp.wick.pics</a></p>
   </div>
 </section>
 
@@ -140,6 +138,6 @@ FORM: living graphic novel, pinned by the existing WICK art.
   <button class="ca" data-copy aria-label="Copy the $WICK contract address"><code>0x8CDaf3d630Da9E1450832924D5701CC0500E9cfC</code><i>Copy</i></button>
 </dialog>
 <div id="said" role="status" aria-live="polite"></div>
-<script type="module" src="/v4/app.js?v=6a3bbcd7"></script>
+<script type="module" src="/v4/app.js?v=29ed8a1e"></script>
 </body>
 </html>
