@@ -1,1 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><text x="32" y="48" font-size="44" text-anchor="middle">🐸</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#050a05"/><g transform="translate(3.300 12.500) scale(.82 .9)"><path fill="#6dff3a" d="M1 28Q7 -8 33 15L35 21 37 15Q63 -8 69 28L59 37 35 43 11 37Z"/><path fill="#050a05" d="M7 14L32 25Q10 32 7 14M63 14L38 25Q60 32 63 14M12 30Q35 40 58 30Q35 47 12 30"/></g></svg>
