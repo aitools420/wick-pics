@@ -11,7 +11,7 @@ header{gap:2vw}nav{gap:2.2vw}
  nav{display:none}nav.open{display:grid;position:absolute;inset:100% 0 auto;background:#080a09;padding:26px var(--pad);gap:22px}
  #menu{display:block;font-size:23px}#fx{margin-left:auto}#sound{margin-left:0}
 }
-@media(max-width:360px){.logo svg{display:none}#sound{min-width:28px;padding:0}#fx{padding:5px}}
+@media(max-width:360px){.logo img{display:none}#sound{min-width:28px;padding:0}#fx{padding:5px}}
 #story{height:248svh}
 #rain{transform-origin:32% 67%}
 #rain:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(110deg,transparent 0 38px,#c8ff7824 39px,transparent 40px 60px);mask-image:linear-gradient(transparent,black,transparent);animation:storm 1.7s linear infinite}
@@ -45,7 +45,7 @@ article+article{pointer-events:auto}
 .front b:after{content:"";display:block;margin:6% auto 0;height:3px;width:25%;background:var(--tint);box-shadow:0 0 9px var(--tint)}
 .front i{position:absolute;right:7%;top:5%;background:#000e;color:var(--tint);width:1.55em;line-height:1.55;font:normal 21px/1.55 Jet}
 .reverse{display:grid;place-items:center;transform:rotateY(180deg);background:repeating-radial-gradient(ellipse,#141a16 0 2px,#030705 3px 8px);color:var(--tint)}
-.reverse svg{width:52%;filter:drop-shadow(0 0 20px currentColor)}
+.reverse img{width:52%;height:auto;border-radius:50%;filter:drop-shadow(0 0 20px currentColor)}
 .member.active .front,.member:hover .front{box-shadow:0 0 32px color-mix(in srgb,var(--tint) 45%,transparent),0 0 0 2px #fff9}
 .controls{position:relative;display:flex;gap:10px;align-items:center;justify-content:center;margin:6px auto 16px}
 .controls button{border:1px solid #ffffff5e;width:46px;height:46px;font:27px Arial;background:#060705aa}

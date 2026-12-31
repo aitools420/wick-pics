@@ -28,7 +28,7 @@ const cards=crew.map(([name],i)=>{
  el.style.setProperty('--angle',i*step+'deg')
  portrait(el,i)
  el.innerHTML='<span class="front"><i aria-hidden="true">+</i><b>'+name+'</b></span><span class="reverse" aria-hidden="true"></span>'
- el.lastElementChild.append($('.logo svg').cloneNode(true))
+ el.lastElementChild.append($('.logo img').cloneNode(true))
  el.addEventListener('click',e=>{if(!e.detail||performance.now()>suppressClick)openCard(i)})
  deck.append(el)
  return el
